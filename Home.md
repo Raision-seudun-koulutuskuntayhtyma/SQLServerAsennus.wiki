@@ -14,7 +14,7 @@ SQL Server Administrator tunnus `sa` aktivoitu, salasana `Q2werty`.
 | Hakemisto | Polku |
 | --- | --- |
 Data | `C:\Program Files\Microsoft SQL Server\MSSQL16.SQLEXPRESS\MSSQL\Data`
-Transaktiloki | `C:\Program Files\Microsoft SQL Server\MSSQL16.SQLEXPRESS\MSSQL\Data`
+Transaktioloki | `C:\Program Files\Microsoft SQL Server\MSSQL16.SQLEXPRESS\MSSQL\Data`
 Varmuuskopiot | `C:\Program Files\Microsoft SQL Server\MSSQL16.SQLEXPRESS\MSSQL\Backup`
 
 
