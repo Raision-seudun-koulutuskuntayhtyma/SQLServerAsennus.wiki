@@ -9,4 +9,9 @@ Taulujen välisiä relaatioita on esim. seuraavat:
 
 ![image](https://github.com/Raision-seudun-koulutuskuntayhtyma/SQLServerAsennus/assets/24242044/4c028549-99ae-4774-91cf-bddf82a54b2e)
 
+Ylläolevassa kuvassa on yksi-moneen-relaatio `Työntekijä`-taulun ja `Liittymä`-taulun välillä. Pallo tarkoittaa nollaa, pystyviiva yhtä ja haarukka montaa. Relaation tyyppi luetaan "yhdellä työntekijällä on nolla, yksi tai monta liittymää". Kuvass on standardoitu esitystapa. Useimmat tietokannan hallintajärjestelmät esittävät tämän eri tavalla, esim. SQL Server näyttää relaation muodossa:
+
+![image](https://github.com/Raision-seudun-koulutuskuntayhtyma/SQLServerAsennus/assets/24242044/2926a2dc-4d8f-4cf9-8ef0-380cfa093b37)
+
+Avain kuvaa yhtä ja äärettömän merkki monta.
 
