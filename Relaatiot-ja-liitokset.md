@@ -78,7 +78,32 @@ SELECT Sukunimi, Etunimi, Puhelinnumero
 FROM Tyontekija INNER JOIN Liittyma ON 
 Tyontekija.TyontekijaID = Liittyma.TyontekijaID
 ```
+Taulujen määrää voi halutessaan kasvattaa määrittelemällä lisää liitosehtoja:
 
+```tsql
+-- Sisäliitos kolmen taulun välillä
+SELECT Sukunimi, Etunimi, Puhelinnumero, Liittymatyyppiteksti
+FROM Tyontekija INNER JOIN Liittyma ON 
+Tyontekija.TyontekijaID = Liittyma.TyontekijaID
+INNER JOIN Liitymatyyppi ON 
+Liittyma.LiittymatyyppiID = Liitymatyyppi.LiittymatyyppiID;
+```
+## Vasen ja oikea ulkoliitos
+Sisäliitos näyttää vain ne rivit, joissa vastinkenttien arvot ovat samat. Jos tarvitaan luettelo kaikista työntekijöistä ja heidän numeroistaan, myös puhelimettomista se tehtäisiin seuraavasti:
 
+-- Vasen ulkoliitos
+SELECT Sukunimi, Etunimi, Puhelinnumero
+FROM Tyontekija LEFT JOIN Liittyma ON 
+Tyontekija.TyontekijaID = Liittyma.TyontekijaID
 
+SQL Server tukee muotoa `LEFT JOIN`, jolloin `OUTER`-sanan voi jättää pois. Koska koodissa `Työntekijä`-taulu on `Liittymä`-taulun vasemmalla puolella, käytetään `LEFT JOIN`-liitosta.
+
+## Luonnollinen liitos
+SQL Server ei tue luonnollista liitosta. Joissakin muissa SQL-murteissa (esim. PostgreSQL) se on tuettu. Jos tauluissa on saman nimisiä sarakkeita, niistä tulee automaattisesti sisäliitosta vastaava ehto:
+
+```sql
+SELECT Sukunimi, Etunimi, Puhelinnumero
+FROM Tyontekija NATURAL JOIN Liittyma
+```
+Luonnollisen liitoksen käyttämistä pidetään yleisesti huonona ohjelmointitapana.
 
