@@ -51,14 +51,14 @@ Taulun tietojen pakollisuus vaikuttaa oleellisesti siihen, mitä vaihtoehtoja vo
 # Liitosehdot
 Relaatiot vaikuttavat tietojen syöttöön, päivittämiseen ja poistamiseen. Vastaavasti tietojen hakemiseen (SELECT) halutaan vaikuttaa määrittelmeällä liitosehtoja (JOIN). SQL Server luo liitosehtoja automaattisesti relaatioiden perusteella helpottaen ohjelmoijan työtä. Muissa tietokannan hallintajärjestelmissä näin ei tehdä, vaan ohjelmoija joutuu määrittelemään liitosehdot käsin.
 
-* Sisäliitos (INNER JOIN)
-* Ristiliitos (CROSS JOIN)
+* Sisäliitos (INNER JOIN) -> tulee oletuksena perus-viiteavain-parista
+* Ristiliitos (CROSS JOIN) -> ehdot puuttuvat kokonaan, kaikki mahdolliset kombinaatiot
 * Vasen ulkoliitos (LEFT OUTER JOIN)
 * Oikea ulkoliitos (RIGHT OUTER JOIN)
 * Täydellinen ulkoliitos (FULL OUTER JOIN)
 * Luonnollinen liitos (NATURAL JOIN)
 
-Liitokset voidaan korvata oikean tulosjoukon (Result set) saamiseksi korvat myös sopivilla WHERE-ehdoilla, mutta liitoksia käyttämällä saadaan parempi suorituskyky.
+Liitokset voidaan korvata oikean tulosjoukon (Result set) saamiseksi korvata myös sopivilla WHERE-ehdoilla, mutta liitoksia käyttämällä saadaan parempi suorituskyky.
 
  
 
