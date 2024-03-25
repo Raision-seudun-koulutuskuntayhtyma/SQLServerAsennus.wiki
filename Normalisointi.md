@@ -11,7 +11,7 @@ Perus-viite-avainpari ei liity suoraan ensimmäiseen normaalimuotoon, mutta est�
 > :warning: Moderneissa tietokantojen hallintajärjestelmissä, kuten esim. PostgreSQL, on mahdollista käyttää rakenteellisia tietotyyppejä: vektoreita tai vaikkapa kokonaisia XML- tai JSON dokumentteja tallentamalla ne yhteen taulun sarakkeeseen. Joskus saattaa olla järkevämpää tallentaa tietoja normalisoimatta. Maalaisjärjen käyttö on sallittua, pohjimmiltaan kyse on suosituksista. Ensimmäinen normaalimuoto on asetettu tavoitteeksi aikana, jolloin rakenteellisten tietotyyppien tukea ei ole ollut käytettävissä.
 
 ## Toinen normaalimuoto 2NF
-Toisessa normaalimuodossa otetaan kantaa kaksoisavainten (composite key) käyttämiseen. Esimerkissä on taulu julkaisun, kuten oppikirjan tietojen tallentamiseen. Ensimmäisessä ratkaisussa on luotu kaksoisavain nimestä ja formaatista (Painettu tai e-kirja). Kaksoisavainta tarvitaan kuitenkin vain hinnan määrittämiseen. Muut tiedot ovat samat formaatista riippumatta. Siksi normalisoitaessa tehdään kaksi taulua:
+Toisessa normaalimuodossa otetaan kantaa kaksoisavainten (composite key) käyttämiseen. Esimerkissä on taulu julkaisun, kuten oppikirjan, tietojen tallentamiseen. Ensimmäisessä ratkaisussa on luotu kaksoisavain nimestä ja formaatista (painettu tai e-kirja). Kaksoisavainta tarvitaan kuitenkin vain hinnan määrittämiseen. Muut tiedot ovat samat formaatista riippumatta. Siksi normalisoitaessa tehdään kaksi taulua:
 
 ![image](https://github.com/Raision-seudun-koulutuskuntayhtyma/SQLServerAsennus/assets/24242044/69ec9568-2848-464f-886b-2e3e0fafa595)
 
