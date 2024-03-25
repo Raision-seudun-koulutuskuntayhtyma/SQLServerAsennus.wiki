@@ -1,5 +1,5 @@
 # Normalisointi
-Normalisoinnilla (Normalization) tarkoitetaan tietokannan rakenteen muokkaamista tietokannan hallintajärjestelmän kannalta optimaaliseen muotoon. Normalisointia voidaan tehdä arkisesti pyrkimällä yksi-moneen-yhteyksiin taulujen välillä. Hallintajärjestelmien käyttöohjeissa ja alan kirjallisuudessa puhutaan usein normaalimuodoista (Normal Form) tai käyttämällä lyhenteitä, kuten 1NF kuvaamaan rakenteen muutosta parempaan suuntaan.
+Normalisoinnilla (Normalization) tarkoitetaan tietokannan rakenteen muokkaamista tietokannan hallintajärjestelmän kannalta optimaaliseen muotoon. Normalisointia voidaan tehdä arkisesti pyrkimällä yksi-moneen-yhteyksiin taulujen välillä. Hallintajärjestelmien käyttöohjeissa ja alan kirjallisuudessa puhutaan usein normaalimuodoista (Normal Form) tai käyttämällä lyhenteitä, kuten 1NF kuvaamaan rakenteen muutosta parempaan suuntaan. Normalisointi kuuluu ns. relaatioalgebraan, jota opetetaan ainoastaan korkeakouluissa, joten siihen liittyviä käsitteitä ei tarvita perustutkinnossa. Normaalimuotojen käyttöön voi kuitenkin tutustua ilman matemaattisten käsitteiden käyttöä 
 
 ## Ensimmäinen normaalimuoto 1NF
 Tämä on tavallaan ensimmäinen vaihe normalisointityössä. Tavoitteena on se, että missään taulun sarakkeessa ei olisi useampia arvoja esim. listan muodossa. Seuraavassa kuvassa Henkilö-taulussa on sarake puhelinnumeroita varten. Normalisoidussa versiossa puhelinnumerot ovat erillisessä taulussa, jossa on viiteavain Henkilö_1-tauluun.
@@ -9,6 +9,18 @@ Tämä on tavallaan ensimmäinen vaihe normalisointityössä. Tavoitteena on se,
 > :warning: Moderneissa tietokantojen hallintajärjestelmissä, kuten PostgreSQL on mahdollista käyttää rakenteellisia tietotyyppejä, kuten vektoreita tai vaikkapa kokonaisia XML-dokumentteja. Joskus on järkevämpää tallentaa tietoja normalisoimatta. Maalaisjärjen käyttö on sallittua. Ensimmäinen normaalimuoto on asetettu tavoitteeksi aikana, jolloin rakenteellisten tietotyyppien tukea ei ole ollut käytettävissä.
 
 ## Toinen normaalimuoto 2NF
-Toisessa normaalimuodossa otetaan kantaa kaksoisavainten (composite key) käyttämiseen. Esimerkissä on julkaisun taulu julkaisun tietojen tallentamiseen. Ensimmäisessä ratkaisussa on luotu kaksoisavain nimestä ja formaatista (Painettu tai e-kirja). Kaksoisavainta tarvitaan kuitenkin vain hinnan määrittämiseen. Muut tiedot ovat samat formaatista riippumatta. Siksi normalisoitaessa tehdään kaksi taulua:
+Toisessa normaalimuodossa otetaan kantaa kaksoisavainten (composite key) käyttämiseen. Esimerkissä on taulu julkaisun, kuten oppikirjan tietojen tallentamiseen. Ensimmäisessä ratkaisussa on luotu kaksoisavain nimestä ja formaatista (Painettu tai e-kirja). Kaksoisavainta tarvitaan kuitenkin vain hinnan määrittämiseen. Muut tiedot ovat samat formaatista riippumatta. Siksi normalisoitaessa tehdään kaksi taulua:
 
 ![image](https://github.com/Raision-seudun-koulutuskuntayhtyma/SQLServerAsennus/assets/24242044/db72492d-b4bc-4dc8-95b0-34f538c34997)
+
+Kaksoisavainta tarvittiin vain hintaa varten. Muut tiedot saatiin yksilöityä pelkästään julkaisun nimen perusteella. Tästä syystä tiedot hajautettiin kahteen tauluun.
+
+### Kolmas normaalimuoto 3NF
+
+Esimerkissä alkuperäisessä taulussa on opiskelijan syntymävuosi, joka ei millään tavalla liity kaksoisperusavaimena olevaan vuoteen tai kurssiin. Ratkaisussa ne on sijoitettu omaan tauluunsa.
+
+![image](https://github.com/Raision-seudun-koulutuskuntayhtyma/SQLServerAsennus/assets/24242044/5b4a0b51-9464-47ba-9c9a-9e8a3d3edf5e)
+
+Lähes identtinen määrittely on nimeltään **Boyce-Codd**:n normaalimuoto, joka on määritelty Amerikkalaisen tuomioistuinvalan muotoon:
+_"Each attribute must represent a fact about the key, the whole key, and nothing but the key."_ Termi attribuutti viittaa taulun sarakkeeseen. Edellisessä esimerkissä Kurssin vuoden nörtiksi valitun opiskelijan nimi liittyy molempiin perusavaimiin vuoteen ja kurssiin. Hänen syntymäaikansa sen sijaan ei oikeasti kuulu vuoden nörttivalintaan, vaan on opiskelijaa täydentävä tieto, joka on syytä tallentaa toiseen tauluun.
+
