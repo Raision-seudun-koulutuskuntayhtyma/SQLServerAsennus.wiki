@@ -15,7 +15,7 @@ Toisessa normaalimuodossa otetaan kantaa kaksoisavainten (composite key) käytt�
 
 ![image](https://github.com/Raision-seudun-koulutuskuntayhtyma/SQLServerAsennus/assets/24242044/69ec9568-2848-464f-886b-2e3e0fafa595)
 
-Kaksoisavainta tarvittiin vain hintaa varten. Muut tiedot saatiin yksilöityä pelkästään julkaisun nimen perusteella. Tästä syystä tiedot hajautettiin kahteen tauluun.
+Kaksoisavainta tarvittiin vain hintaa varten. Muut tiedot saatiin yksilöityä pelkästään julkaisun nimen perusteella. Tästä syystä tiedot hajautettiin kahteen tauluun. Ilman hajautusta jouduttaisiin kirjoittamaan toistuvasti samoja tietoja (kustantaja ja sivumäärä), kun tarpeena on vain lisätä uusi formaatti. Normalisoimalla säästyy levytilaa.
 
 ## Kolmas normaalimuoto 3NF
 
