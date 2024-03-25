@@ -15,7 +15,7 @@ Toisessa normaalimuodossa otetaan kantaa kaksoisavainten (composite key) käytt�
 
 Kaksoisavainta tarvittiin vain hintaa varten. Muut tiedot saatiin yksilöityä pelkästään julkaisun nimen perusteella. Tästä syystä tiedot hajautettiin kahteen tauluun.
 
-### Kolmas normaalimuoto 3NF
+## Kolmas normaalimuoto 3NF
 
 Esimerkissä alkuperäisessä taulussa on opiskelijan syntymävuosi, joka ei millään tavalla liity kaksoisperusavaimena olevaan vuoteen tai kurssiin. Ratkaisussa ne on sijoitettu omaan tauluunsa.
 
@@ -23,4 +23,8 @@ Esimerkissä alkuperäisessä taulussa on opiskelijan syntymävuosi, joka ei mil
 
 Lähes identtinen määrittely on nimeltään **Boyce-Codd**:n normaalimuoto, joka on määritelty Amerikkalaisen tuomioistuinvalan muotoon:
 _"Each attribute must represent a fact about the key, the whole key, and nothing but the key."_ Termi attribuutti viittaa taulun sarakkeeseen. Edellisessä esimerkissä Kurssin vuoden nörtiksi valitun opiskelijan nimi liittyy molempiin perusavaimiin vuoteen ja kurssiin. Hänen syntymäaikansa sen sijaan ei oikeasti kuulu vuoden nörttivalintaan, vaan on opiskelijaa täydentävä tieto, joka on syytä tallentaa toiseen tauluun.
+
+Yleensä kolmannen normaalimuodon saavuttamista pidetään tavoitteena. Tässä yhteydessä on syytä korostaa, että 3NF edellyttää aina myös 2NF:n 1NF:n ehtojen täyttymistä.
+
+Näiden lisäksi on vielä määritelty neljäs, viides ja kuudes normaalimuoto. Seuraavasta Wikipedia-artikkelista voi lukea lisää: https://en.wikipedia.org/wiki/Database_normalization#Normal_forms
 
